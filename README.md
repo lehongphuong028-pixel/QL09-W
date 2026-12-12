@@ -13,6 +13,7 @@ Hệ thống website đặt bàn và đặt món trước cho nhà hàng tích h
 | 08 | **Đoàn Văn Ái** | `aidoan2005az@gmail.com` | 2 · FG | Thành viên | Business Analyst / BA |
 
 - Bảng **Atlassian Jira** trực tiếp của nhóm: https://vle596365.atlassian.net/jira/software/projects/KAN/boards
+- Bản thiết kế giao diện **Figma**: [Mở thiết kế QL09-W](https://www.figma.com/design/RQRmXW7vPOBpNvVtm0kPrj/Untitled?node-id=0-1&t=a07dchU2Gy1X0sIi-0)
 
 - Chi tiết ma trận trách nhiệm **RACI** & phân công: [`docs/TEAM_ROLES.md`](./docs/TEAM_ROLES.md)
 - Tệp **Atlassian Jira Backlog CSV** (nhập trực tiếp lên Jira theo từng vị trí thành viên): [`docs/jira-backlog-import.csv`](./docs/jira-backlog-import.csv)
@@ -39,12 +40,12 @@ Hệ thống website đặt bàn và đặt món trước cho nhà hàng tích h
 
 Ứng dụng tự động phát hiện trạng thái backend và hiển thị nút chuyển chế độ (**`● Server API`** / **`● Độc lập`**) ngay trên thanh tiêu đề.
 
-> Toàn bộ mã nguồn nằm trong thư mục `QL09-W/`. Sau khi clone, hãy vào thư mục này trước khi chạy lệnh:
+> Mã nguồn nằm ngay tại thư mục gốc của repository:
 >
 > ```powershell
 > git clone https://github.com/lehongphuong028-pixel/QL09-W.git
-> cd QL09-W\QL09-W
-> npm.cmd install
+> cd QL09-W
+> npm.cmd ci
 > ```
 
 ### 1. Chạy có kết nối Server (Fullstack Express + SSE Realtime)
@@ -73,3 +74,11 @@ npm.cmd run preview
 ```powershell
 npm.cmd test
 ```
+
+### 4. Nhập cơ sở dữ liệu vào Laragon
+
+Khởi động MySQL trong Laragon, sau đó mở `database/database_moc_nhien_dining.sql` bằng HeidiSQL hoặc công cụ MySQL tương đương và chạy toàn bộ script. Script tạo database `moc_nhien_dining` cùng các bảng và dữ liệu mẫu.
+
+Tài liệu SRS và UML/DFD đi kèm được lưu trong `docs/supplemental/`.
+
+> Script dành cho database mới: nếu database đã có các bảng này, hãy sao lưu trước và không chạy lại vì lệnh tạo bảng không dùng `IF NOT EXISTS`. Backend hiện tại vẫn lưu dữ liệu ứng dụng trong `server/data/db.json`; nhập schema MySQL chưa tự chuyển backend sang MySQL.
