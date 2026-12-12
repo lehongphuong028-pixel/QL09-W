@@ -8,6 +8,15 @@ import { createStore } from './store.js';
 import { RESTAURANT_INFO, TIME_SLOTS, formatDateISO } from './data/seed.js';
 import { CHATBOT_TOOL_DECLARATIONS, handleChatMessage } from './chatbot.js';
 
+import {
+  insertReservationToSql,
+  updateReservationInSql,
+  insertEventToSql,
+  insertReviewToSql,
+  updateMenuAvailabilityInSql,
+  getSqlDatabaseSummary,
+} from './sqlRepository.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
